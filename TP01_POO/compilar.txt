@@ -1,0 +1,60 @@
+# manter o include com caminho
+Se quiser continuar com:
+#include "src/headers/modalidade.hpp"
+então você precisa compilar a partir do diretório acima de src,
+ou ajustar o include path para a raiz do projeto:
+g++ test/test_modalidade.cpp src/modalidade.cpp -I . -o modalidade
+
+
+# adicionar o diretório de includes
+Use a flag -I para indicar o caminho onde estão os headers:
+g++ test/test_modalidade.cpp src/modalidade.cpp -I src/headers -o modalidade
+Assim, no seu código, o include fica simples:
+#include "modalidade.hpp"
+
+
+g++ test/test_medalha.cpp src/modalidade.cpp src/medalha.cpp -I src/headers -o medalha
+
+
+
+
+
+
+
+Compilar:
+   1     g++ test/test_modalidade.cpp src/modalidade.cpp -I src/headers -o test_modalidade
+   * Rodar:
+
+   1     ./test_modalidade
+
+  2. test_medalha.cpp
+
+   * Compilar:
+
+   1     g++ test/test_medalha.cpp src/medalha.cpp src/modalidade.cpp -I src/headers -o test_medalha
+   * Rodar:
+   1     ./test_medalha
+
+  3. test_pais.cpp
+
+   * Compilar:
+
+   1     g++ test/test_pais.cpp src/pais.cpp src/atleta.cpp src/pessoa.cpp src/medalha.cpp src/modalidade.cpp src/treinador.cpp -I src/headers -o test_pais
+   * Rodar:
+   1     ./test_pais
+
+  4. test_atleta.cpp
+
+   * Compilar:
+
+   1     g++ test/test_atleta.cpp src/atleta.cpp src/pessoa.cpp src/pais.cpp src/modalidade.cpp src/medalha.cpp src/treinador.cpp -I src/headers -o test_atleta
+   * Rodar:
+   1     ./test_atleta
+
+  5. test_treinador.cpp
+
+   * Compilar:
+
+   1     g++ test/test_treinador.cpp src/treinador.cpp src/pessoa.cpp src/pais.cpp src/atleta.cpp src/modalidade.cpp src/medalha.cpp -I src/headers -o test_treinador
+   * Rodar:
+   1     ./test_treinador
